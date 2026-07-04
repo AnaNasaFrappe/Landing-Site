@@ -1,14 +1,14 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import GameButton from "./ui/GameButton";
 
 const Newsletter = () => {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState(""); // 'sending', 'success', 'error'
+  const [status, setStatus] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email) return;
-
     setStatus("sending");
 
     try {
@@ -17,101 +17,121 @@ const Newsletter = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-
       if (response.ok) {
         setStatus("success");
         setEmail("");
       } else {
-        throw new Error("Failed to subscribe");
+        throw new Error("Failed");
       }
-    } catch (error) {
-      console.error("Newsletter error:", error);
+    } catch {
       setStatus("error");
     }
   };
 
   return (
-    <section className="py-16 bg-gradient-to-r from-[#007E7A]/10 to-[#5DBB63]/10">
-      <div className="max-w-4xl mx-auto px-6 text-center">
+    <section
+      id="newsletter"
+      className="relative py-24 overflow-hidden"
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/15 via-surface to-success/10" />
+      <div className="absolute inset-0 hero-grid opacity-30" />
+
+      <div className="relative max-w-3xl mx-auto px-6 text-center">
+        <motion.span
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="inline-block text-5xl mb-4"
+        >
+          ⚔️
+        </motion.span>
+
         <motion.h2
-          className="text-3xl md:text-4xl font-black"
-          style={{ color: "#007E7A" }}
+          className="font-display font-black text-4xl md:text-5xl ananasa-text-gradient"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          Stay in the Loop!
+          Join the Adventure
         </motion.h2>
+
         <motion.p
-          className="mt-4 text-lg text-[#A0B3C6] max-w-2xl mx-auto"
+          className="mt-4 text-muted text-lg max-w-xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           viewport={{ once: true }}
         >
-          Get early access to new games, parenting tips, and playful learning resources — straight to your inbox.
+          Get early access, devlog drops, and exclusive sneak peeks — straight
+          to your inbox. Be the first to enter the Ananasa universe.
         </motion.p>
+
+        {/* XP bar decoration */}
+        <div className="mt-8 max-w-md mx-auto">
+          <div className="flex justify-between text-xs text-muted mb-2 font-display uppercase tracking-wider">
+            <span>Quest Progress</span>
+            <span className="text-accent">Early Access</span>
+          </div>
+          <div className="h-2 rounded-full bg-surface-light overflow-hidden border border-primary/20">
+            <motion.div
+              className="h-full rounded-full bg-gradient-to-r from-primary via-accent to-success"
+              initial={{ width: "0%" }}
+              whileInView={{ width: "72%" }}
+              transition={{ duration: 1.5, ease: "easeOut" }}
+              viewport={{ once: true }}
+            />
+          </div>
+        </div>
 
         <motion.form
           onSubmit={handleSubmit}
-          className="mt-8 flex flex-col sm:flex-row gap-3 max-w-xl mx-auto"
+          className="mt-10 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <div className="flex-1">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
-              className="w-full px-5 py-3 rounded-full bg-white/90 text-[#0A192F] placeholder:text-[#A0B3C6] focus:outline-none focus:ring-2 focus:ring-[#FFC93C]"
-              required
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="px-6 py-3 rounded-full font-bold transition-all"
-            style={{
-              backgroundColor: status === "sending" ? "#A0B3C6" : "#FFC93C",
-              color: "#0A192F",
-            }}
-          >
-            {status === "sending" ? "Sending..." : "Subscribe"}
-          </button>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email, adventurer..."
+            className="flex-1 px-5 py-3.5 rounded-full glass-panel text-white placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-accent border border-primary/30"
+            required
+          />
+          <GameButton type="submit" disabled={status === "sending"}>
+            {status === "sending" ? "Sending..." : "Subscribe ⚡"}
+          </GameButton>
         </motion.form>
 
-        {/* Feedback messages */}
-        {status === "success" && (
-          <motion.p
-            className="mt-4 text-green-400 font-medium"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            ✅ Thank you! We will keep you updated.
-          </motion.p>
-        )}
-        {status === "error" && (
-          <motion.p
-            className="mt-4 text-red-400 font-medium"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
-            ❌ Something went wrong. Please try again.
-          </motion.p>
-        )}
+        <AnimatePresence mode="wait">
+          {status === "success" && (
+            <motion.p
+              key="success"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="mt-5 text-success font-semibold"
+            >
+              🎉 Quest accepted! Welcome to the party.
+            </motion.p>
+          )}
+          {status === "error" && (
+            <motion.p
+              key="error"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="mt-5 text-red-400 font-semibold"
+            >
+              ❌ Quest failed. Try again, brave one.
+            </motion.p>
+          )}
+        </AnimatePresence>
 
-        <motion.p
-          className="mt-6 text-sm text-[#A0B3C6]"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          viewport={{ once: true }}
-        >
-          We respect your privacy. Unsubscribe anytime.
-        </motion.p>
+        <p className="mt-6 text-xs text-muted">
+          No spam. Unsubscribe anytime. Your email stays in our vault.
+        </p>
       </div>
     </section>
   );

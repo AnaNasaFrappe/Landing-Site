@@ -3,42 +3,29 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial, Preload } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
 
-const Stars = (props) => {
+const Particles = () => {
   const ref = useRef();
-  const [sphere] = useState(() => random.inSphere(new Float32Array(5000), { radius: 1.2 }));
-
-  useFrame((state, delta) => {
-    ref.current.rotation.x -= delta / 10;
-    ref.current.rotation.y -= delta / 15;
+  const [pos] = useState(() => random.inSphere(new Float32Array(7000), { radius: 1.9 }));
+  useFrame((_, d) => {
+    ref.current.rotation.y -= d / 12;
+    ref.current.rotation.x -= d / 28;
   });
-
   return (
-    <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
-        <PointMaterial
-          transparent
-          color='#f272c8'
-          size={0.002}
-          sizeAttenuation={true}
-          depthWrite={false}
-        />
-      </Points>
-    </group>
+    <Points ref={ref} positions={pos} stride={3} frustumCulled>
+      <PointMaterial transparent color="#00C4BE" size={0.0024} sizeAttenuation depthWrite={false} opacity={0.65} />
+    </Points>
   );
 };
 
-const StarsCanvas = () => {
-  return (
-    <div className='w-full h-auto absolute inset-0 z-[-1]'>
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <Suspense fallback={null}>
-          <Stars />
-        </Suspense>
-
-        <Preload all />
-      </Canvas>
-    </div>
-  );
-};
+const StarsCanvas = () => (
+  <div className="stars-canvas fixed inset-0 z-0 pointer-events-none">
+    <Canvas camera={{ position: [0, 0, 1] }}>
+      <Suspense fallback={null}>
+        <Particles />
+      </Suspense>
+      <Preload all />
+    </Canvas>
+  </div>
+);
 
 export default StarsCanvas;

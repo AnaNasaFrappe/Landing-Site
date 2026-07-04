@@ -1,101 +1,108 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { AnanasaLogo } from "../assets";
 
-import { styles } from "../styles";
-import { navLinks } from "../constants";
-import { AnanasaLogo, menu, close } from "../assets";
+const navItems = [
+  { label: "Studio", href: "#studio" },
+  { label: "Games", href: "#games" },
+  { label: "Roadmap", href: "#roadmap" },
+  { label: "Contact", href: "#join" },
+];
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
-      }`}
-    >
-      <div className='w-full flex justify-between items-center max-w-7xl mx-auto'>
-        <Link
-          to='/'
-          className='flex items-center gap-2'
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={AnanasaLogo} alt='logo' className='w-15 h-15 object-contain' />
-          <p className='text-white text-[18px] font-bold cursor-pointer flex '>
-            Ananasa &nbsp;
-            <span className='sm:block hidden'> | Frappe</span>
-          </p>
-        </Link>
-
-        <ul className='list-none hidden sm:flex flex-row gap-10'>
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
-            </li>
-          ))}
-        </ul>
-
-        <div className='sm:hidden flex flex-1 justify-end items-center'>
-          <img
-            src={toggle ? close : menu}
-            alt='menu'
-            className='w-[28px] h-[28px] object-contain'
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? "bg-surface/80 backdrop-blur-xl border-b border-white/5 py-4"
+            : "bg-transparent py-6"
+        }`}
+      >
+        <div className="px-6 sm:px-12 lg:px-20 flex items-center justify-between max-w-[90rem] mx-auto">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center gap-3 group"
           >
-            <ul className='list-none flex justify-end items-start flex-1 flex-col gap-4'>
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <img
+              src={AnanasaLogo}
+              alt="Ananasa"
+              className="w-9 h-9 object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+            />
+            <span className="label-caps text-sky hidden sm:block tracking-[0.3em]">
+              Ananasa
+            </span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-10">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="label-caps text-muted hover:text-sky transition-colors duration-300"
+              >
+                {item.label}
+              </a>
+            ))}
+            <a href="#join" className="btn-outline !py-3 !px-5 !text-[0.65rem]">
+              Early Access
+            </a>
+          </nav>
+
+          <button
+            className="md:hidden label-caps text-sky"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+          >
+            Menu
+          </button>
         </div>
-      </div>
-    </nav>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-surface flex flex-col items-center justify-center"
+          >
+            <button
+              className="absolute top-8 right-8 label-caps text-muted"
+              onClick={() => setMenuOpen(false)}
+            >
+              Close
+            </button>
+            <nav className="flex flex-col items-center gap-8">
+              {navItems.map((item, i) => (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.08 }}
+                  className="display-md text-sky hover:text-accent transition-colors"
+                >
+                  {item.label}
+                </motion.a>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

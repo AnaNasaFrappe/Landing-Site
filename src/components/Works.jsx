@@ -1,99 +1,91 @@
-import React from "react";
-import Tilt from "react-parallax-tilt";
+import { useRef } from "react";
 import { motion } from "framer-motion";
-
-import { styles } from "../styles";
-import { github } from "../assets";
-import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
-
-import {GooglePlay} from "../assets";
-
-
-const ProjectCard = ({
-  index,
-  name,
-  description,
-  tags,
-  image,
-  source_code_link,
-}) => {
-  return (
-    <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full'
-      >
-        <div className='relative w-full h-[230px]'>
-          <img
-            src={image}
-            alt='project_image'
-            className='w-full h-full object-cover rounded-2xl'
-          />
-
-          <div className='absolute inset-0 flex justify-end m-0 card-img_hover'>
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className='white-gradient w-20 h-20 rounded-full flex justify-center items-center cursor-pointer'
-            >
-              <img
-                src={GooglePlay}
-                alt='source code'
-                className='w-1/2 h-1/2 object-contain'
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className='mt-5'>
-          <h3 className='text-white font-bold text-[24px]'>{name}</h3>
-          <p className='mt-2 text-secondary text-[14px]'>{description}</p>
-        </div>
-
-        <div className='mt-4 flex flex-wrap gap-2'>
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
-            >
-              #{tag.name}
-            </p>
-          ))}
-        </div>
-      </Tilt>
-    </motion.div>
-  );
-};
 
 const Works = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} `}>Our Games</p>
-        <h2 className={`${styles.sectionHeadText}`}>Ananasa Games</h2>
-      </motion.div>
+  const containerRef = useRef(null);
 
-      <div className='w-full flex'>
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className='mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]'
+  return (
+    <section id="games" ref={containerRef} className="relative z-10 py-32 lg:py-48 overflow-hidden">
+      <div className="px-6 sm:px-12 lg:px-20 max-w-[90rem] mx-auto mb-16 lg:mb-24">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
-          Games Made with Love by Ananasa Frappe.
-        </motion.p>
+          <p className="label-caps text-primary-light mb-6">Our Games</p>
+          <h2 className="display-lg text-sky max-w-3xl">
+            Worlds waiting to be <em className="text-accent not-italic">explored.</em>
+          </h2>
+        </motion.div>
       </div>
 
-      <div className='mt-20 flex flex-wrap gap-7'>
-        {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
+      {/* Horizontal scroll gallery */}
+      <div className="h-scroll pb-8">
+        {projects.map((project, i) => (
+          <article
+            key={project.name}
+            className="h-scroll-item group relative"
+          >
+            <div className="relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden bg-surface-elevated border border-white/5">
+              {/* Abstract art panel */}
+              <div className="absolute inset-0">
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${
+                    project.locked
+                      ? "from-[#0a1420] to-[#030810]"
+                      : "from-[#007E7A]/40 via-[#005a57]/20 to-[#030810]"
+                  }`}
+                />
+                <div className="absolute inset-0 opacity-20"
+                  style={{
+                    backgroundImage: `radial-gradient(circle at ${30 + i * 20}% ${40 + i * 10}%, rgba(255,201,60,0.3), transparent 50%)`,
+                  }}
+                />
+                {project.locked && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="step-num">?</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Content overlay */}
+              <div className="absolute inset-0 flex flex-col justify-end p-8 sm:p-10 bg-gradient-to-t from-surface via-surface/20 to-transparent">
+                <span className="label-caps text-accent mb-3">{project.status}</span>
+                <h3 className="font-serif text-4xl sm:text-5xl text-sky">{project.name}</h3>
+                <p className="text-accent/80 font-serif text-xl mt-2 italic">{project.tagline}</p>
+                <p className="text-muted text-sm mt-4 leading-relaxed max-w-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-3 mt-6">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="label-caps text-primary-light/70 text-[0.6rem]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {!project.locked && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-cta mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  >
+                    View Project
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
         ))}
       </div>
-    </>
+
+      <div className="px-6 sm:px-12 lg:px-20 max-w-[90rem] mx-auto mt-12">
+        <p className="label-caps text-muted">Drag or scroll to explore →</p>
+      </div>
+    </section>
   );
 };
 
-export default SectionWrapper(Works, ""); 
+export default Works;
