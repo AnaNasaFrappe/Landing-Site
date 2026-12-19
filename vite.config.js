@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/ananasa/',
+  // Vercel serves the site from the domain root; other hosts serve it under /ananasa/.
+  base: process.env.VERCEL ? '/' : '/ananasa/',
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
