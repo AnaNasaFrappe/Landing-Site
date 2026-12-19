@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { EarthCanvas } from "../canvas";
+import SectionHeading from "../ui/SectionHeading";
+import Doodle from "../ui/Doodle";
 import { subscribeNewsletter, sendContact } from "../../api/client";
 
 const Field = ({ label, id, children }) => (
@@ -44,31 +45,24 @@ const Connect = () => {
 
   return (
     <section id="connect" className="section-space page-shell">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="section-head"
-      >
-        <p className="t-label text-teal-bright mb-4">Connect</p>
-        <h2 className="t-display text-3xl sm:text-5xl lg:text-6xl text-white">Stay Close</h2>
-        <p className="text-fog mt-4 max-w-lg text-base sm:text-lg">
-          Join the newsletter for early access, or reach out directly — we read every message.
-        </p>
-      </motion.div>
+      <SectionHeading
+        title={
+          <>
+            Come build with us.
+          </>
+        }
+        aside="Join the newsletter for early access, or reach out directly. We read every message."
+      />
 
       <div className="connect-layout">
-        <motion.article
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <article
           className="connect-card connect-card--newsletter"
         >
           <div className="connect-card-accent connect-card-accent--gold" aria-hidden />
           <div className="connect-card-body">
             <header className="connect-card-head">
-              <span className="pill text-gold border-gold/30">Newsletter</span>
-              <h3 className="t-display text-2xl sm:text-3xl text-white">Early Access</h3>
+              <span className="pill pill-gold">Newsletter</span>
+              <h3 className="t-display text-2xl sm:text-3xl text-ink">Early Access</h3>
               <p className="text-fog text-sm sm:text-base leading-relaxed">
                 Be first to hear about betas, launches, and behind-the-scenes drops.
               </p>
@@ -89,7 +83,7 @@ const Connect = () => {
               </Field>
               <button
                 type="submit"
-                data-cursor="hover"
+               
                 className="btn btn-gold w-full sm:w-auto"
                 disabled={newsState === "loading"}
               >
@@ -100,7 +94,7 @@ const Connect = () => {
                   <motion.p
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="connect-feedback connect-feedback--success"
+                    role="status" className="connect-feedback connect-feedback--success"
                   >
                     You're in — welcome aboard ✓
                   </motion.p>
@@ -109,7 +103,7 @@ const Connect = () => {
                   <motion.p
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="connect-feedback connect-feedback--error"
+                    role="status" className="connect-feedback connect-feedback--error"
                   >
                     Something went wrong. Please try again.
                   </motion.p>
@@ -117,20 +111,20 @@ const Connect = () => {
               </AnimatePresence>
             </form>
           </div>
-        </motion.article>
+        </article>
 
-        <motion.article
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.08 }}
+        <article
           className="connect-card connect-card--contact"
         >
           <div className="connect-card-accent connect-card-accent--teal" aria-hidden />
           <div className="connect-card-body">
             <header className="connect-card-head">
-              <span className="pill text-teal-bright border-teal/30">Contact</span>
-              <h3 className="t-display text-2xl sm:text-3xl text-white">Say Hello</h3>
+              <span className="pill pill-straw">Contact</span>
+              <h3 className="t-display text-2xl sm:text-3xl text-ink">Say Hello</h3>
+              <p className="hand connect-note">
+                a real human reads every one :)
+                <Doodle name="underline" className="connect-note-line" strokeWidth={2.5} />
+              </p>
               <p className="text-fog text-sm sm:text-base leading-relaxed">
                 Partnerships, press, feedback, or just a friendly ping — drop us a line.
               </p>
@@ -177,7 +171,7 @@ const Connect = () => {
               <div className="connect-form-actions">
                 <button
                   type="submit"
-                  data-cursor="hover"
+                 
                   className="btn btn-ghost w-full sm:w-auto"
                   disabled={contactState === "loading"}
                 >
@@ -188,7 +182,7 @@ const Connect = () => {
                     <motion.span
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="connect-feedback connect-feedback--success"
+                      role="status" className="connect-feedback connect-feedback--success"
                     >
                       Message sent ✓
                     </motion.span>
@@ -197,7 +191,7 @@ const Connect = () => {
                     <motion.span
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      className="connect-feedback connect-feedback--error"
+                      role="status" className="connect-feedback connect-feedback--error"
                     >
                       Failed to send — try again
                     </motion.span>
@@ -206,21 +200,7 @@ const Connect = () => {
               </div>
             </form>
           </div>
-        </motion.article>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="connect-planet panel planet-stage overflow-hidden relative"
-        >
-          <EarthCanvas />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-panel/90 via-transparent to-panel/20 pointer-events-none" />
-          <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 pointer-events-none">
-            <p className="t-label text-teal-bright mb-1">Ananasa World</p>
-            <p className="text-fog text-xs sm:text-sm">Explore the orbit</p>
-          </div>
-        </motion.div>
+        </article>
       </div>
     </section>
   );

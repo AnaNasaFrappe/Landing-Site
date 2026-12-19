@@ -5,6 +5,8 @@ const NAV_OFFSET = -96;
 
 const SmoothScroll = ({ children }) => {
   useEffect(() => {
+    // Respect users who asked the OS for less motion: keep native scrolling.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     document.documentElement.classList.add("lenis");
 

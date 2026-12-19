@@ -1,53 +1,59 @@
-import { motion } from "framer-motion";
 import { roadmap } from "../../constants";
+import SectionHeading from "../ui/SectionHeading";
+import Doodle from "../ui/Doodle";
+
+const accents = ["#FFD93D", "#3DE3E3", "#4CBF4C", "#F28C0F"];
+const tilts = [-1.2, 0.8, -0.6, 1.1];
 
 const Roadmap = () => (
-  <section id="roadmap" className="section-space roadmap-section">
-    <div className="page-shell">
-      <motion.div
-        className="section-head"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <p className="t-label text-teal-bright mb-3">Roadmap</p>
-        <h2 className="t-display text-3xl sm:text-5xl lg:text-6xl text-white">Launch Path</h2>
-      </motion.div>
+  <section id="roadmap" className="section-space page-shell">
+    <SectionHeading
+      center
+      title="From first sketch to launch day."
+      aside="Re-World's playable demo lands in May 2027. Here's the road, and where we're standing on it."
+    />
 
-      <div className="roadmap-grid grid-gap">
+    <div className="relative">
+      <Doodle name="route" className="roadmap-route" preserve="none" strokeWidth={4} />
+      <ol className="roadmap-grid grid-gap relative">
         {roadmap.map((item, i) => (
-          <motion.article
+          <li
             key={item.phase}
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.08 }}
-            whileHover={{ y: -8 }}
-            data-cursor="hover"
-            className="roadmap-card panel panel-interactive relative h-full"
+            className={`roadmap-item is-${item.status}`}
+            style={{ "--accent": accents[i], "--tilt": `${tilts[i]}deg` }}
           >
-            <span className="roadmap-phase-num t-display pointer-events-none" aria-hidden>
-              {item.phase}
-            </span>
-            <div className="card-inner">
-              <div className="roadmap-card-content">
-                <p className="t-label text-gold mb-4 py-1">Phase {item.phase}</p>
-                <h3 className="t-display text-3xl text-white py-2">{item.title}</h3>
-                <p className="t-label text-fog mt-4 py-1">{item.when}</p>
-                <div className="mt-8 py-2 h-1 rounded-full bg-white/5 overflow-hidden">
-                  <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-teal to-gold"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${(i + 1) * 25}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.3 }}
-                  />
-                </div>
-              </div>
+            <div className="roadmap-node-row">
+              <span className="roadmap-node t-display">
+                {item.status === "done" ? <Doodle name="check" className="w-7 h-7" strokeWidth={4} label="Done" /> : item.phase}
+              </span>
+              {item.status === "now" && (
+                <p className="hand roadmap-here">
+                  <Doodle name="arrowLeft" className="roadmap-here-arrow" />
+                  we're here!
+                </p>
+              )}
             </div>
-          </motion.article>
+            <article className="roadmap-card taped">
+              <p className={`roadmap-when ${item.status === "next" ? "t-display" : ""}`}>{item.when}</p>
+              <h3 className="t-display text-2xl text-ink mt-1">{item.title}</h3>
+              <p className="text-sm font-semibold mt-1 text-fog">{item.subtitle}</p>
+              <ul className="mt-5 flex flex-col gap-3">
+                {item.points.map((pt) => (
+                  <li key={pt} className="flex gap-2.5 text-sm text-mist leading-snug">
+                    <Doodle
+                      name={item.status === "done" ? "check" : "sparkle"}
+                      className="h-4 w-4 shrink-0 mt-0.5 text-ink"
+                      strokeWidth={2}
+                    />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              {item.status === "next" && <p className="hand roadmap-circle-note">mark your calendar!</p>}
+            </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 );

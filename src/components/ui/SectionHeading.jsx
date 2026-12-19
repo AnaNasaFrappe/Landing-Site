@@ -1,28 +1,14 @@
-import { motion } from "framer-motion";
-import { textVariant } from "../../utils/motion";
-import { styles } from "../../styles";
-
-const SectionHeading = ({ sub, title, align = "left", light = false }) => (
-  <motion.div
-    variants={textVariant()}
-    className={`${align === "center" ? "text-center" : "text-left"}`}
+const SectionHeading = ({ title, aside, center = false }) => (
+  <div
+    className={`section-head flex flex-col gap-6 ${
+      center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"
+    }`}
   >
-    {sub && (
-      <p className={`${styles.sectionSubText} mb-3`}>{sub}</p>
-    )}
-    <h2
-      className={`${styles.sectionHeadText} ${
-        light ? "ananasa-text-gradient" : "text-white"
-      }`}
-    >
+    <h2 className={`t-display text-4xl sm:text-5xl lg:text-6xl text-ink text-balance ${center ? "max-w-3xl" : "max-w-2xl"}`}>
       {title}
     </h2>
-    <div
-      className={`section-divider mt-6 ${
-        align === "center" ? "mx-auto w-32" : "w-24"
-      }`}
-    />
-  </motion.div>
+    {aside && <p className="text-fog text-base sm:text-lg leading-relaxed max-w-sm">{aside}</p>}
+  </div>
 );
 
 export default SectionHeading;

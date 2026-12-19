@@ -1,20 +1,25 @@
 import { marqueeItems } from "../../constants";
+import { LogoMark } from "../../assets";
 
-const Marquee = () => {
-  const items = [...marqueeItems, ...marqueeItems];
-
-  return (
-    <div className="overflow-hidden border-y border-white/5 py-5 bg-panel/40">
-      <div className="marquee-track">
-        {items.map((item, i) => (
-          <span key={i} className="flex items-center shrink-0 px-10 t-label text-fog/60">
-            {item}
-            <span className="ml-8 text-gold">✦</span>
-          </span>
-        ))}
-      </div>
+const Band = ({ items, className }) => (
+  <div className={`marquee ${className}`}>
+    <div className="marquee-track">
+      {[...items, ...items].map((item, i) => (
+        <span key={i} className="marquee-item">
+          {item}
+          <img src={LogoMark} alt="" />
+        </span>
+      ))}
     </div>
-  );
-};
+  </div>
+);
+
+// Two strips of tape crossed over each other, running in opposite directions.
+const Marquee = () => (
+  <div className="marquee-cross" aria-hidden>
+    <Band items={[...marqueeItems].reverse()} className="marquee-under" />
+    <Band items={marqueeItems} className="marquee-over" />
+  </div>
+);
 
 export default Marquee;

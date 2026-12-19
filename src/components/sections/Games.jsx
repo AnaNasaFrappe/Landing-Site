@@ -1,107 +1,82 @@
-import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
 import { games } from "../../constants";
-import useMediaQuery from "../../hooks/useMediaQuery";
+import SectionHeading from "../ui/SectionHeading";
+import Doodle from "../ui/Doodle";
+import Icon from "../ui/Icon";
 
-const GameCard = ({ game, index }) => {
-  const isMobile = useMediaQuery("(max-width: 768px)");
+const FeaturedGame = ({ game }) => (
+  <article
+    className="game-feature group"
+  >
+    <div className="game-feature-media">
+      <span className="tape tape-tl" aria-hidden />
+      <span className="tape tape-br" aria-hidden />
+      <img src={game.image} alt={game.alt} loading="lazy" className="game-feature-img" />
+      <div className="game-feature-shade" aria-hidden />
+    </div>
 
-  const card = (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ delay: index * 0.1, duration: 0.6 }}
-      data-cursor="hover"
-      className={`panel panel-interactive relative overflow-hidden h-full min-h-[200px] sm:min-h-[220px] ${
-        game.featured ? "min-h-[260px] sm:min-h-[300px] md:min-h-[340px]" : ""
-      }`}
-      onClick={() => !game.locked && window.open(game.link, "_blank")}
-    >
-      <div className={`absolute inset-0 ${game.featured ? "mesh-teal" : "mesh-gold"}`} />
+    <div className="game-feature-body">
+      <p className="hand game-note">
+        <Doodle name="arrowLeft" className="game-note-arrow" />
+        building this one right now!
+      </p>
+      <h3 className="t-display text-5xl sm:text-6xl xl:text-7xl text-ink">{game.name}</h3>
+      <p className="text-straw-deep text-xl font-semibold -mt-2">{game.hook}</p>
+      <p className="text-fog text-base sm:text-lg leading-relaxed">{game.description}</p>
+      <ul className="flex flex-wrap gap-2">
+        {game.tags.map((t) => (
+          <li key={t} className="pill">
+            {t}
+          </li>
+        ))}
+      </ul>
+      <a href={game.cta.href} className="btn btn-gold group/btn self-start mt-2">
+        {game.cta.label}
+      </a>
+    </div>
+  </article>
+);
 
-      {/* Decorative rings */}
-      <div
-        className="absolute -right-10 -top-10 w-36 h-36 rounded-full border border-white/5"
-        style={{ borderColor: `${game.color}30` }}
-      />
-      <div
-        className="absolute -right-5 -top-5 w-24 h-24 rounded-full border"
-        style={{ borderColor: `${game.color}20` }}
-      />
-
-      <div className="relative z-10 h-full flex flex-col justify-between card-inner">
-        <div className="flex justify-between items-start py-1">
-          <span className="pill" style={{ borderColor: `${game.color}40`, color: game.color }}>
-            {game.status}
-          </span>
-          {!game.locked && (
-            <span className="text-2xl opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
-          )}
-        </div>
-
-        <div className="py-2">
-          <h3
-            className={`t-display text-white py-1 ${game.featured ? "text-3xl sm:text-4xl md:text-5xl" : "text-2xl sm:text-3xl"}`}
-          >
-            {game.name}
+const LockedGame = ({ game }) => (
+  <article
+    className="game-locked group"
+  >
+    <img src={game.image} alt="" loading="lazy" className="game-locked-img" />
+    <div className="game-locked-shade" aria-hidden />
+    <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-7 sm:p-10">
+      <div className="flex items-start gap-5">
+        <span className="game-locked-icon">
+          <Icon name="lock" className="h-6 w-6" />
+        </span>
+        <div>
+          <h3 className="t-display text-3xl sm:text-4xl text-ink">
+            {game.name} <span className="hand game-secret">shh... top secret</span>
           </h3>
-          <p className="text-fog mt-2 py-0.5 text-sm sm:text-base font-medium">{game.hook}</p>
-          <div className="flex flex-wrap gap-2 mt-3 py-0.5">
-            {game.tags.map((t) => (
-              <span key={t} className="pill text-fog/70">{t}</span>
-            ))}
-          </div>
+          <p className="text-rind-deep font-semibold mt-1">{game.hook}</p>
+          <p className="text-fog mt-2 max-w-md">{game.description}</p>
         </div>
       </div>
-
-      {game.locked && (
-        <div className="absolute inset-0 backdrop-blur-[2px] bg-ink/20 flex items-center justify-center">
-          <span className="t-display text-5xl text-white/10">?</span>
-        </div>
-      )}
-    </motion.article>
-  );
-
-  if (isMobile) {
-    return <div className={game.featured ? "md:col-span-2" : ""}>{card}</div>;
-  }
-
-  return (
-    <Tilt
-      tiltMaxAngleX={6}
-      tiltMaxAngleY={6}
-      scale={1.02}
-      transitionSpeed={400}
-      glareEnable
-      glareMaxOpacity={0.08}
-      glareColor={game.color}
-      className={game.featured ? "md:col-span-2" : ""}
-    >
-      {card}
-    </Tilt>
-  );
-};
+      <a href={game.cta.href} className="btn btn-ghost shrink-0">
+        {game.cta.label}
+      </a>
+    </div>
+  </article>
+);
 
 const Games = () => (
   <section id="games" className="section-space page-shell">
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="section-head flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-8"
-    >
-      <div>
-        <p className="t-label text-teal-bright mb-3">Portfolio</p>
-        <h2 className="t-display text-3xl sm:text-5xl lg:text-6xl text-white">Our Games</h2>
-      </div>
-      <span className="t-label text-fog hidden sm:block">01 — 02</span>
-    </motion.div>
+    <SectionHeading
+      title={
+        <>
+          Worlds worth getting lost in.
+        </>
+      }
+      aside="Every Ananasa Frappe game is built to be picked up in a minute and remembered for a lot longer."
+    />
 
-    <div className="grid md:grid-cols-3 grid-gap auto-rows-fr">
-      {games.map((game, i) => (
-        <GameCard key={game.id} game={game} index={i} />
-      ))}
+    <div className="flex flex-col grid-gap">
+      {games.map((game) =>
+        game.locked ? <LockedGame key={game.id} game={game} /> : <FeaturedGame key={game.id} game={game} />
+      )}
     </div>
   </section>
 );

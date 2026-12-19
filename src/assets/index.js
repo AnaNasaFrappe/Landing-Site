@@ -1,7 +1,7 @@
-import logo from "./logo.svg";
-import menu from "./menu.svg";
-import close from "./close.svg";
-import AnanasaLogo from "./AnanasaLogo.svg";
-import threejs from "./tech/threejs.svg";
+import Logo from "./logo.svg";
+import LogoLine from "./logo-line.svg";
+import LogoMark from "./logo-mark.svg";
+import ReWorldCover from "./reworld-cover.jpg";
+import NextGameCover from "./next-game-cover.jpg";
 
-export { logo, AnanasaLogo, menu, close, threejs };
+export { Logo, LogoLine, LogoMark, ReWorldCover, NextGameCover };

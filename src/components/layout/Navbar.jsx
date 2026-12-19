@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { AnanasaLogo } from "../../assets";
+import { LogoLine } from "../../assets";
 import { nav } from "../../constants";
 import useMediaQuery from "../../hooks/useMediaQuery";
 
@@ -12,7 +11,8 @@ const Navbar = () => {
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", fn);
+    fn();
+    window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
@@ -32,32 +32,22 @@ const Navbar = () => {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
+        transition={{ delay: 0.1, duration: 0.6 }}
         className={`nav-header fixed left-0 right-0 z-[500] px-3 sm:px-4 lg:px-0 transition-all duration-500 ${
           scrolled ? "top-2 sm:top-4" : "top-3 sm:top-6"
         }`}
       >
         <nav className={`nav-bar ${scrolled ? "nav-bar-scrolled" : ""}`}>
-          <Link
-            to="/"
-            data-cursor="hover"
-            onClick={() => {
-              setOpen(false);
-              window.scrollTo({ top: 0 });
-            }}
-            className="nav-brand"
-          >
-            <img src={AnanasaLogo} alt="Ananasa" className="nav-logo" />
-            <span className="t-label text-mist hidden sm:block tracking-[0.2em]">Ananasa</span>
-          </Link>
+          <a href="#top" onClick={() => setOpen(false)} className="nav-brand">
+            <img src={LogoLine} alt="Ananasa Frappe" className="nav-logo" />
+          </a>
 
           <span className="nav-divider hidden lg:block" aria-hidden />
 
           <div className="hidden lg:flex nav-links flex-1 justify-center">
-            {nav.map((item, i) => (
+            {nav.map((item) => (
               <span key={item.id} className="flex items-center">
-                {i > 0 && <span className="nav-dot" aria-hidden />}
-                <a href={`#${item.id}`} data-cursor="hover" className="nav-link">
+                <a href={`#${item.id}`} className="nav-link">
                   {item.label}
                 </a>
               </span>
@@ -66,8 +56,8 @@ const Navbar = () => {
 
           <span className="nav-divider hidden lg:block" aria-hidden />
 
-          <a href="#connect" data-cursor="hover" className="btn btn-gold nav-cta hidden lg:inline-flex">
-            Join
+          <a href="#connect" className="btn btn-gold nav-cta hidden lg:inline-flex">
+            Early access
           </a>
 
           <button
@@ -105,7 +95,7 @@ const Navbar = () => {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="nav-mobile-head">
-                <img src={AnanasaLogo} alt="Ananasa" className="w-10 h-10" />
+                <img src={LogoLine} alt="Ananasa Frappe" className="h-8 w-auto" />
                 <button
                   type="button"
                   className="nav-mobile-close"
@@ -137,7 +127,7 @@ const Navbar = () => {
                 onClick={() => setOpen(false)}
                 className="btn btn-gold w-full mt-auto"
               >
-                Join
+                Get early access
               </a>
             </motion.nav>
           </motion.div>
